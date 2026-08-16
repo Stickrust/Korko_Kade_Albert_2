@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koriko — A Magical Year</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #faf7f2;
+    --ink: #2b3331;
+    --ink-light: #6b7b78;
+    --gold: #c8962a;
+    --gold-faint: rgba(212,175,55,0.55);
+    --kirra: #4a7fa5;
+    --kirra-soft: rgba(74,127,165,0.07);
+    --kirra-border: rgba(74,127,165,0.22);
+    --oisin: #a05c3a;
+    --oisin-soft: rgba(160,92,58,0.06);
+    --oisin-border: rgba(160,92,58,0.18);
+    --risky: #b04040;
+    --risky-soft: rgba(176,64,64,0.08);
+    --rule: rgba(200,190,170,0.4);
+    font-size: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    background: #cdd4cb;
+    background-image:
+      radial-gradient(ellipse at 15% 85%, rgba(100,140,90,0.22) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 15%, rgba(180,210,230,0.22) 0%, transparent 55%);
+    min-height: 100vh;
+    padding: 2rem 1rem 3rem;
+  }
+
+  /* ── Main card ── */
+  .main-card {
+    max-width: 1440px;
+    margin: 0 auto;
+    background: var(--parchment);
+    background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");
+    border-radius: 1.1rem;
+    overflow: hidden;
+    border: 1px solid #ddd5c5;
+    box-shadow:
+      0 25px 70px rgba(0,0,0,0.18),
+      0 6px 20px rgba(0,0,0,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.95);
+    animation: fadeUp 0.65s ease both;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+
+  /* ── Banner ── */
+  .banner { position: relative; height: 250px; overflow: hidden; background: #b9c4bb; }
+  .banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; display: block; }
+  .banner::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 110px;
+    background: linear-gradient(to bottom, transparent 0%, var(--parchment) 100%);
+    pointer-events: none;
+  }
+  .banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to right,
+      rgba(20,20,10,0.3) 0%, transparent 18%,
+      transparent 82%, rgba(20,20,10,0.3) 100%);
+    z-index: 1; pointer-events: none;
+  }
+  .broom {
+    position: absolute; font-size: 1.5rem; z-index: 2;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+    animation: soar 18s ease-in-out infinite; pointer-events: none;
+  }
+  .broom-a { top: 26px; left: 11%; }
+  .broom-b { top: 52px; left: 73%; font-size: 1.15rem; animation-duration: 24s; animation-delay: -10s; animation-direction: reverse; }
+  @keyframes soar {
+    0%   { transform: translateX(0) translateY(0) rotate(-8deg); }
+    25%  { transform: translateX(38px) translateY(-18px) rotate(-5deg); }
+    55%  { transform: translateX(18px) translateY(-7px) rotate(-11deg); }
+    80%  { transform: translateX(-14px) translateY(-20px) rotate(-6deg); }
+    100% { transform: translateX(0) translateY(0) rotate(-8deg); }
+  }
+  .butterfly {
+    position: absolute; z-index: 2; font-size: 0.85rem; opacity: 0.65; pointer-events: none;
+    animation: flutter var(--dur,10s) ease-in-out infinite; animation-delay: var(--dl,0s);
+  }
+  @keyframes flutter {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.5; }
+    40%  { transform: translateY(-13px) translateX(9px) rotate(18deg); opacity: 0.85; }
+    70%  { transform: translateY(-5px) translateX(-6px) rotate(-10deg); opacity: 0.6; }
+    100% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.5; }
+  }
+
+  /* ── Card body / title ── */
+  .card-body { padding: 0 2.5rem 2.5rem; }
+  @media (max-width: 700px) { .card-body { padding: 0 1.25rem 2rem; } .banner { height: 165px; } }
+
+  .title-block { text-align: center; padding: 0.1rem 0 1.6rem; }
+  .main-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 300; letter-spacing: 0.26em;
+    color: var(--ink); text-transform: uppercase; line-height: 1.1;
+  }
+  .sub-title {
+    font-family: 'Lora', serif; font-style: italic; color: var(--ink-light);
+    font-size: 0.92rem; letter-spacing: 0.05em; margin-top: 0.3rem;
+  }
+  .title-gems { color: var(--gold); font-size: 0.95rem; }
+
+  .ornament-rule {
+    display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+    margin: 0 auto 1.9rem; color: var(--gold); opacity: 0.45;
+  }
+  .ornament-rule::before, .ornament-rule::after {
+    content: ''; display: block; width: 120px; height: 1px; background: currentColor;
+  }
+  .bottom-ornament { display: flex; justify-content: center; margin-top: 1.9rem; color: var(--gold); opacity: 0.32; }
+
+  /* ── Player columns ── */
+  .players-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+  @media (max-width: 1100px) { .players-grid { grid-template-columns: 1fr; } }
+
+  .player-col { border-radius: 0.875rem; padding: 1.4rem 1.2rem 1.5rem; position: relative; min-width: 0; }
+  .kirra-col {
+    --accent: var(--kirra); --accent-soft: var(--kirra-soft); --accent-border: var(--kirra-border);
+    background: var(--kirra-soft); border: 1px solid var(--kirra-border);
+    box-shadow: 0 3px 18px rgba(74,127,165,0.07);
+  }
+  .oisin-col {
+    --accent: var(--oisin); --accent-soft: var(--oisin-soft); --accent-border: var(--oisin-border);
+    background: var(--oisin-soft); border: 1px solid var(--oisin-border);
+  }
+
+  .avatar-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; margin-bottom: 0.65rem; }
+  .avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 2rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1); transition: transform 0.3s ease; overflow: hidden;
+  }
+  .player-col:hover .avatar { transform: scale(1.06); }
+  .kirra-avatar { background: linear-gradient(135deg,#cde3f2,#a8c8e0); border: 1.5px solid var(--kirra-border); }
+  .oisin-avatar { background: linear-gradient(135deg,#f2ddd0,#e0c0a8); border: 1.5px solid var(--oisin-border); }
+  .avatar img { width: 100%; height: 100%; object-fit: contain; }
+
+  .player-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 600;
+    color: var(--ink); letter-spacing: 0.07em; text-align: center;
+  }
+  .player-tag { font-family: 'Lora', serif; font-style: italic; font-size: 0.74rem; color: var(--ink-light); text-align: center; }
+
+  .mini-rule {
+    height: 1px; background: linear-gradient(to right, transparent, var(--gold-faint), transparent);
+    margin: 0.8rem 0.75rem 0.9rem; opacity: 0.75;
+  }
+
+  /* ── Section labels ── */
+  .section-label {
+    font-family: 'Cormorant Garamond', serif; font-size: 0.72rem;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-light);
+    margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: rgba(200,190,170,0.5); }
+
+  /* ── Skills strip ── */
+  .skills-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-bottom: 1.2rem; }
+  @media (max-width: 500px) { .skills-strip { grid-template-columns: repeat(2, 1fr); } }
+  .skill-box {
+    border: 1px solid rgba(200,190,170,0.35); border-radius: 0.45rem;
+    background: rgba(255,255,255,0.5); padding: 0.5rem 0.45rem; text-align: center;
+  }
+  .skill-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 600;
+    letter-spacing: 0.05em; color: var(--ink);
+  }
+  .skill-stack { font-family: 'Lora', serif; font-style: italic; font-size: 0.62rem; color: var(--gold); margin-bottom: 0.3rem; }
+  .skill-row { display: flex; align-items: center; justify-content: center; gap: 0.3rem; }
+  .step-btn {
+    width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 1px solid rgba(200,190,170,0.6);
+    background: rgba(255,255,255,0.7); color: var(--ink-light);
+    font-family: 'Lora', serif; font-size: 0.7rem; line-height: 1;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;
+    transition: all 0.2s;
+  }
+  .step-btn:hover { background: #fff; border-color: rgba(200,150,42,0.5); color: var(--gold); }
+  .skill-count {
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600;
+    font-variant-numeric: lining-nums; min-width: 1rem; text-align: center;
+  }
+  .skill-lessons-label { font-family: 'Lora', serif; font-style: italic; font-size: 0.58rem; color: var(--ink-light); }
+
+  /* ── Chapter tabs ── */
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.3rem; }
+  .tab-btn {
+    display: inline-flex; align-items: baseline; gap: 0.35rem;
+    padding: 0.34rem 0.7rem; border-radius: 0.45rem;
+    background: rgba(255,255,255,0.58); border: 1px solid rgba(200,190,170,0.3);
+    color: var(--ink); font-family: 'Cormorant Garamond', serif;
+    font-size: 0.92rem; font-weight: 500; letter-spacing: 0.04em;
+    cursor: pointer; transition: all 0.2s ease;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+    position: relative; overflow: hidden;
+  }
+  .tab-btn::after {
+    content: ''; position: absolute; top: 0; left: -80%; width: 55%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    transform: skewX(-15deg); transition: left 0.45s ease; pointer-events: none;
+  }
+  .tab-btn:hover::after { left: 135%; }
+  .tab-gem { font-size: 0.55rem; opacity: 0.4; color: var(--gold); transition: opacity 0.2s; }
+  .tab-btn:hover { background: rgba(255,255,255,0.96); transform: translateY(-1px); }
+  .tab-btn:hover .tab-gem { opacity: 1; }
+  .tab-btn.active {
+    background: rgba(255,255,255,0.96); border-color: var(--accent-border);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07), inset 0 1px 0 #fff;
+  }
+  .tab-btn.active .tab-gem { opacity: 1; }
+  .tab-btn.util { border-style: dashed; }
+
+  /* ── Panel ── */
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeUp 0.35s ease both; }
+
+  .panel-head { text-align: center; margin-bottom: 1.3rem; }
+  .volume-label {
+    font-family: 'Lora', serif; font-style: italic; font-size: 0.7rem;
+    color: var(--ink-light); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .page-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 300;
+    letter-spacing: 0.2em; color: var(--ink); text-transform: uppercase; line-height: 1.15;
+  }
+  .page-sub { font-family: 'Lora', serif; font-style: italic; font-size: 0.76rem; color: var(--ink-light); margin-top: 0.25rem; }
+  .draw-tag {
+    display: inline-block; margin-top: 0.4rem;
+    font-family: 'Lora', serif; font-style: italic; font-size: 0.68rem;
+    color: var(--accent); background: var(--accent-soft);
+    border: 1px solid var(--accent-border); border-radius: 1rem; padding: 0.12rem 0.7rem;
+  }
+
+  section.block { margin-bottom: 1.5rem; }
+  section.block:last-child { margin-bottom: 0; }
+
+  /* ── Twist grid + dice tower ── */
+  .twist-and-dice { display: flex; justify-content: center; align-items: stretch; gap: 1.1rem; margin-bottom: 0.8rem; }
+  .twist-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; flex: 1; max-width: 424px; }
+  .twist-cell {
+    position: relative; aspect-ratio: 1; border-radius: 0.4rem;
+    border: 1px solid rgba(200,190,170,0.38); background: rgba(255,255,255,0.52);
+    user-select: none; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 0.35rem;
+    text-align: center; cursor: pointer; overflow: hidden; transition: background 0.2s, border-color 0.2s;
+  }
+  .twist-cell:hover { background: rgba(255,255,255,0.85); border-color: rgba(200,150,42,0.4); }
+  .twist-cell.risky { background: var(--risky-soft); border-color: rgba(176,64,64,0.22); }
+  .twist-cell.risky:hover { background: rgba(176,64,64,0.14); }
+  .twist-slash { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; }
+  .twist-cell.slashed .twist-slash { opacity: 1; }
+  .twist-cell.slashed .twist-name { opacity: 0.45; }
+  .twist-cell.slashed .risky-tag { opacity: 0.35; }
+  .twist-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; font-weight: 500;
+    color: var(--ink); line-height: 1.25; position: relative; z-index: 1; transition: opacity 0.25s;
+  }
+  .risky-tag {
+    font-family: 'Lora', serif; font-size: 0.58rem; font-style: italic; color: var(--risky);
+    margin-top: 0.18rem; position: relative; z-index: 1; transition: opacity 0.25s;
+  }
+
+  .dice-tower { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+  .dice-tower-track { position: relative; width: 28px; flex: 1; min-height: 200px; }
+  .dice-tower-track-bg {
+    position: absolute; top: 20px; bottom: 20px; left: 50%; transform: translateX(-50%);
+    width: 3px; background: rgba(200,190,170,0.35); border-radius: 2px;
+  }
+  .dice-tower-fill {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    width: 3px; height: 0; background: linear-gradient(to top, #5a7a55, #8aaa80);
+    border-radius: 2px; transition: height 0.3s ease;
+  }
+  .dice-tower-btn {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    background: none; border: none; cursor: pointer; padding: 0; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.45; transition: opacity 0.2s; width: 20px; height: 20px;
+  }
+  .dice-tower-btn:hover { opacity: 1; }
+  .dice-tower-btn.btn-up { top: 0; }
+  .dice-tower-btn.btn-down { bottom: 0; }
+  .dice-tower-btn svg { width: 14px; height: 14px; fill: #5a7a55; }
+  .dice-tower-count {
+    font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; font-weight: 600;
+    font-variant-numeric: lining-nums; color: var(--ink); text-align: center; line-height: 1;
+  }
+  .dice-tower-icon { line-height: 1; opacity: 0.75; }
+  .dice-collapse {
+    font-family: 'Lora', serif; font-size: 0.58rem; font-style: italic; color: var(--ink-light);
+    background: none; border: none; cursor: pointer; opacity: 0.6; transition: all 0.2s; padding: 0;
+  }
+  .dice-collapse:hover { opacity: 1; color: var(--risky); }
+
+  .note-line {
+    font-family: 'Lora', serif; font-style: italic; font-size: 0.74rem;
+    color: var(--gold); text-align: center; margin-bottom: 0.9rem; display: none; line-height: 1.5;
+  }
+  .note-line.show { display: block; }
+
+  /* ── Entry cards ── */
+  .entry-card {
+    border: 1px solid rgba(200,190,170,0.35); border-radius: 0.5rem;
+    background: rgba(255,255,255,0.45); margin-bottom: 0.5rem; overflow: hidden;
+  }
+  .entry-card.extra { border-style: dashed; border-color: rgba(200,150,42,0.4); }
+  .entry-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+    padding: 0.55rem 0.8rem; background: rgba(255,255,255,0.5);
+    border-bottom: 1px solid rgba(200,190,170,0.25); cursor: pointer; transition: background 0.2s;
+  }
+  .entry-header:hover { background: rgba(255,255,255,0.88); }
+  .entry-card:not(.open) .entry-header { border-bottom-color: transparent; }
+  .entry-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink); font-weight: 600; font-variant-numeric: lining-nums;
+  }
+  .entry-title { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.04em; }
+  .entry-chevron { font-size: 0.65rem; color: var(--ink-light); transition: transform 0.25s; margin-left: auto; }
+  .entry-card.open .entry-chevron { transform: rotate(180deg); }
+  .entry-body { display: none; padding: 0.7rem 0.8rem 0.8rem; }
+  .entry-card.open .entry-body { display: block; }
+
+  .entry-toolbar { display: flex; justify-content: flex-end; gap: 0.35rem; margin-bottom: 0.5rem; }
+  .tool-btn {
+    font-family: 'Lora', serif; font-size: 0.68rem; font-style: italic; color: var(--ink-light);
+    background: rgba(255,255,255,0.55); border: 1px solid rgba(200,190,170,0.45);
+    border-radius: 2rem; padding: 0.2rem 0.65rem; cursor: pointer; transition: all 0.2s;
+  }
+  .tool-btn:hover { background: #fff; border-color: rgba(200,150,42,0.45); color: var(--ink); }
+
+  .field-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  .field { flex: 1; min-width: 6rem; margin-bottom: 0.5rem; }
+  .field-row .field { margin-bottom: 0; }
+  .field-label {
+    display: block; font-family: 'Cormorant Garamond', serif; font-size: 0.63rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.2rem;
+  }
+  .f-input, .f-select, .f-textarea {
+    width: 100%; font-family: 'Lora', serif; color: var(--ink);
+    background: rgba(255,255,255,0.65); border: 1px solid rgba(200,190,170,0.4);
+    border-radius: 0.35rem; transition: border-color 0.2s, background 0.2s;
+  }
+  .f-input, .f-select { font-size: 0.78rem; font-style: italic; padding: 0.32rem 0.5rem; height: 2rem; }
+  .f-select { cursor: pointer; -webkit-appearance: menulist; appearance: menulist; }
+  .f-textarea { font-size: 0.83rem; padding: 0.5rem 0.7rem; resize: vertical; min-height: 95px; line-height: 1.65; }
+  .f-textarea.tall { min-height: 150px; }
+  .f-input:focus, .f-select:focus, .f-textarea:focus {
+    outline: none; border-color: rgba(200,150,42,0.45); background: rgba(255,255,255,0.92);
+  }
+  .f-textarea::placeholder, .f-input::placeholder { color: rgba(107,123,120,0.5); font-style: italic; }
+  .f-input:disabled, .f-select:disabled, .f-textarea:disabled {
+    background: transparent; border-color: transparent; opacity: 0.85;
+    cursor: default; padding-left: 0; -webkit-appearance: none; appearance: none;
+  }
+  .save-badge {
+    font-family: 'Lora', serif; font-size: 0.65rem; font-style: italic;
+    color: var(--ink-light); opacity: 0; transition: opacity 0.4s; height: 0.9rem;
+  }
+  .save-badge.show { opacity: 1; }
+
+  .add-entry-btn {
+    width: 100%; padding: 0.52rem; border-radius: 0.4rem;
+    border: 1px dashed rgba(200,190,170,0.55); background: transparent; color: var(--ink-light);
+    font-family: 'Lora', serif; font-size: 0.78rem; font-style: italic;
+    cursor: pointer; transition: all 0.2s; margin-top: 0.35rem;
+  }
+  .add-entry-btn:hover { background: rgba(255,255,255,0.62); border-color: rgba(200,150,42,0.4); color: var(--ink); }
+
+  /* ── Choice cards (bonuses, suit decks) ── */
+  .choice-grid { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+  .choice-card {
+    border: 1px solid rgba(200,190,170,0.3); border-radius: 0.45rem;
+    padding: 0.65rem 0.8rem; background: rgba(255,255,255,0.45);
+    cursor: pointer; transition: all 0.2s; position: relative;
+  }
+  .choice-card:hover { background: rgba(255,255,255,0.82); }
+  .choice-card.chosen { background: var(--accent-soft); border-color: var(--accent-border); }
+  .choice-name { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; }
+  .choice-prompt { font-size: 0.74rem; color: var(--ink-light); line-height: 1.5; }
+  .choice-check { position: absolute; top: 0.48rem; right: 0.58rem; font-size: 0.65rem; color: var(--gold); opacity: 0; }
+  .choice-card.chosen .choice-check { opacity: 1; }
+
+  /* ── Rest panel ── */
+  .rest-toggle-btn {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    padding: 0.7rem 1.1rem; background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(200,190,170,0.4); border-radius: 0.55rem; cursor: pointer;
+    transition: all 0.25s ease; font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink);
+  }
+  .rest-toggle-btn:hover { background: rgba(255,255,255,0.88); border-color: rgba(200,150,42,0.35); }
+  .rest-toggle-btn .btn-ornament { color: var(--gold); font-size: 0.75rem; opacity: 0.65; }
+  .rest-toggle-chevron { font-size: 0.7rem; color: var(--ink-light); transition: transform 0.3s ease; margin-left: auto; }
+  .rest-toggle-btn.open .rest-toggle-chevron { transform: rotate(180deg); }
+  .rest-panel {
+    display: none; border: 1px solid rgba(200,190,170,0.35); border-top: none;
+    border-radius: 0 0 0.55rem 0.55rem; padding: 1.2rem 1rem 1.3rem;
+    background: rgba(250,247,242,0.65);
+  }
+  .rest-panel.open { display: block; }
+  .rest-prompt-box {
+    background: rgba(200,150,42,0.06); border: 1px solid rgba(200,150,42,0.2);
+    border-radius: 0.5rem; padding: 0.8rem 0.95rem; margin-bottom: 1rem;
+  }
+  .rest-prompt-box p { font-size: 0.82rem; line-height: 1.7; font-style: italic; color: var(--gold); }
+  .coda-title { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+
+  /* ── Confidants ── */
+  .suit-head {
+    font-family: 'Cormorant Garamond', serif; font-size: 0.68rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--ink-light); margin: 1rem 0 0.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .suit-head::after { content: ''; flex: 1; height: 1px; background: rgba(200,190,170,0.45); }
+  .suit-head:first-child { margin-top: 0; }
+  .confidant {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    border: 1px solid rgba(200,190,170,0.3); border-radius: 0.45rem;
+    background: rgba(255,255,255,0.45); padding: 0.5rem 0.7rem; margin-bottom: 0.35rem;
+    transition: background 0.2s;
+  }
+  .confidant:hover { background: rgba(255,255,255,0.8); }
+  .met-bullet {
+    flex-shrink: 0; width: 1rem; height: 1rem; margin-top: 0.2rem; border-radius: 50%;
+    border: 1.5px solid var(--accent-border); background: transparent;
+    padding: 0; cursor: pointer; position: relative; transition: border-color 0.2s;
+  }
+  .met-bullet::after {
+    content: ''; position: absolute; top: 50%; left: 50%; width: 0.5rem; height: 0.5rem;
+    border-radius: 50%; background: var(--accent);
+    transform: translate(-50%,-50%) scale(0); transition: transform 0.18s ease;
+  }
+  .met-bullet.met::after { transform: translate(-50%,-50%) scale(1); }
+  .met-bullet:hover { border-color: var(--gold); }
+  .confidant-body { flex: 1; min-width: 0; }
+  .confidant-name-row { display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap; }
+  .confidant-name { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.03em; }
+  .confidant.met-on .confidant-name { opacity: 0.6; }
+  .confidant-meta { font-family: 'Lora', serif; font-style: italic; font-size: 0.63rem; color: var(--ink-light); }
+  .confidant-note { font-family: 'Lora', serif; font-style: italic; font-size: 0.66rem; color: var(--gold); margin-top: 0.1rem; }
+  .hangout-row { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.35rem; flex-wrap: wrap; }
+  .hangout-label { font-family: 'Cormorant Garamond', serif; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); }
+  .pips { display: flex; gap: 0.22rem; }
+  .pip {
+    width: 0.62rem; height: 0.62rem; border-radius: 50%;
+    border: 1px solid var(--accent-border); background: transparent; padding: 0; cursor: pointer; transition: all 0.15s;
+  }
+  .pip.on { background: var(--accent); border-color: var(--accent); }
+  .crossroad-btn {
+    font-family: 'Lora', serif; font-style: italic; font-size: 0.6rem; color: var(--ink-light);
+    background: rgba(255,255,255,0.5); border: 1px solid rgba(200,190,170,0.45);
+    border-radius: 1rem; padding: 0.1rem 0.55rem; cursor: pointer; transition: all 0.2s;
+  }
+  .crossroad-btn.unlocked { border-color: rgba(200,150,42,0.5); color: var(--gold); }
+  .crossroad-btn.done { background: rgba(200,150,42,0.14); border-color: rgba(200,150,42,0.45); color: var(--gold); }
+
+  /* ── Footer bar ── */
+  .footer-bar {
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    flex-wrap: wrap; margin-top: 1.6rem;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: 'Lora', serif; font-size: 0.72rem; font-style: italic; color: var(--ink-light);
+    background: rgba(255,255,255,0.5); border: 1px solid rgba(200,190,170,0.45);
+    border-radius: 2rem; padding: 0.3rem 0.8rem; cursor: pointer; transition: all 0.2s;
+  }
+  .chip:hover { background: rgba(255,255,255,0.9); color: var(--ink); }
+  .chip.status { cursor: default; }
+  .chip.status:hover { background: rgba(255,255,255,0.5); color: var(--ink-light); }
+  .chip .dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: #5a7a55; }
+  .chip.warn .dot { background: var(--risky); }
+  .footnote {
+    text-align: center; font-family: 'Lora', serif; font-style: italic;
+    font-size: 0.68rem; color: rgba(107,123,120,0.75); margin-top: 0.8rem; line-height: 1.6;
+  }
+
+  /* ── Auth overlay ── */
+  #auth-overlay {
+    position: fixed; inset: 0; z-index: 9999; background: rgba(205,212,203,0.97);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.5rem; font-family: 'Lora', serif; text-align: center; padding: 1rem;
+  }
+  #auth-overlay.show { display: flex; }
+  .overlay-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink);
+  }
+  #sign-in-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: 'Lora', serif; font-size: 0.9rem; font-style: italic; color: var(--ink);
+    background: rgba(255,255,255,0.8); border: 1px solid rgba(200,190,170,0.5);
+    border-radius: 2rem; padding: 0.6rem 1.4rem; cursor: pointer; transition: all 0.2s ease;
+  }
+  #sign-in-btn:hover { background: #fff; }
+  #auth-error { font-style: italic; font-size: 0.8rem; color: var(--risky); display: none; }
+  #auth-error.show { display: block; }
+
+  /* ── Modal ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(43,51,49,0.45);
+    z-index: 200; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--parchment); border: 1px solid #ddd5c5; border-radius: 0.9rem;
+    padding: 1.6rem 1.75rem; max-width: 24rem; width: 100%;
+    box-shadow: 0 22px 50px rgba(0,0,0,0.25);
+  }
+  .modal-box h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600;
+    letter-spacing: 0.08em; margin-bottom: 0.5rem;
+  }
+  .modal-box p { font-size: 0.82rem; line-height: 1.65; color: var(--ink-light); margin-bottom: 1.2rem; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; flex-wrap: wrap; }
+
+  button:focus-visible, .twist-cell:focus-visible, .entry-header:focus-visible, .choice-card:focus-visible {
+    outline: 2px solid var(--gold); outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div id="auth-overlay">
+  <div class="overlay-title">Koriko</div>
+  <p style="font-style:italic;color:#6b7b78;font-size:0.95rem;">A Magical Year</p>
+  <button id="sign-in-btn" type="button" disabled>Connecting…</button>
+  <button class="chip" id="denied-signout" type="button" style="display:none;">sign out and try another account</button>
+  <div id="auth-error"></div>
+</div>
+
+<div class="main-card" id="app-card" style="visibility:hidden;">
+
+  <div class="banner">
+    <img src="Koriko_Banner.png" alt="The treetop city of Koriko" onerror="this.style.display='none'">
+    <span class="broom broom-a">🧹</span>
+    <span class="broom broom-b">🧹</span>
+    <span class="butterfly" style="top:38%;left:42%;--dur:9s;--dl:-2s;">🦋</span>
+    <span class="butterfly" style="top:55%;left:60%;--dur:13s;--dl:-5s;font-size:0.7rem;">🦋</span>
+    <span class="butterfly" style="top:24%;left:67%;--dur:11s;--dl:-1s;font-size:0.72rem;">🦋</span>
+  </div>
+
+  <div class="card-body">
+
+    <div class="title-block">
+      <div style="display:flex;align-items:center;justify-content:center;gap:0.85rem;margin-bottom:0.2rem;">
+        <span class="title-gems">✦</span>
+        <h1 class="main-title">Koriko</h1>
+        <span class="title-gems">✦</span>
+      </div>
+      <p class="sub-title">A Magical Year &mdash; the journey of two witches</p>
+    </div>
+
+    <div class="ornament-rule">
+      <svg width="16" height="10" viewBox="0 0 16 10" fill="currentColor" aria-hidden="true">
+        <circle cx="8" cy="5" r="2.5"/><circle cx="2" cy="5" r="1.2"/><circle cx="14" cy="5" r="1.2"/>
+      </svg>
+    </div>
+
+    <div class="players-grid" id="players-grid"></div>
+
+    <div class="footer-bar">
+      <div class="chip status" id="sync-chip"><span class="dot"></span><span id="sync-text">…</span></div>
+      <button class="chip" id="backup-btn" type="button">✦ download backup</button>
+      <button class="chip" id="account-chip" type="button" style="display:none;" title="Click to copy your Firebase user ID">account id</button>
+      <button class="chip" id="sign-out-btn" type="button" style="display:none;">sign out</button>
+    </div>
+    <p class="footnote">A play aid for <em>Koriko: A Magical Year</em> and <em>Flying Together</em> by Jack Harrison.<br>Prompts, moments and confidant text live in the books — bring them to the table.</p>
+
+    <div class="bottom-ornament">
+      <svg width="90" height="22" viewBox="0 0 90 22" fill="currentColor" aria-hidden="true">
+        <circle cx="45" cy="11" r="3.5"/>
+        <circle cx="30" cy="11" r="2"/><circle cx="60" cy="11" r="2"/>
+        <circle cx="17" cy="11" r="1.2"/><circle cx="73" cy="11" r="1.2"/>
+        <line x1="0" y1="11" x2="11" y2="11" stroke="currentColor" stroke-width="0.8"/>
+        <line x1="79" y1="11" x2="90" y2="11" stroke="currentColor" stroke-width="0.8"/>
+      </svg>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="backup-reminder-overlay">
+  <div class="modal-box">
+    <h3>Back up your notes?</h3>
+    <p>It's been a week since your last backup. Worth keeping a local copy of both witches' years.</p>
+    <div class="modal-actions">
+      <button class="chip" id="backup-reminder-later" type="button">remind me later</button>
+      <button class="chip" id="backup-reminder-download" type="button">✦ download now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================================================================
+// PREVIEW MODE
+// true  = no sign-in, no Firebase, notes live in the browser only.
+// false = the real thing: Google sign-in required, notes sync to Firestore.
+// Set this back to true any time you want to poke at the layout offline.
+// =====================================================================
+const PREVIEW_MODE = false;
+
+// =====================================================================
+// FIREBASE
+// Project: koriko-kade-albert-2
+// Console → Project settings → General → Your apps → SDK setup and configuration.
+// =====================================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyA3F1i3jUjwS3WwYpVC9j3mUtzgkPJ_xBM",
+  authDomain: "koriko-kade-albert-2.firebaseapp.com",
+  projectId: "koriko-kade-albert-2",
+  storageBucket: "koriko-kade-albert-2.firebasestorage.app",
+  messagingSenderId: "223233974603",
+  appId: "1:223233974603:web:41f162514ecf7d7aeac8ce"
+};
+
+// Firestore collection for this tracker. Change this string and you get a
+// clean slate without touching anything else.
+const COLLECTION = 'koriko';
+
+// =====================================================================
+// WHO IS ALLOWED IN
+// Leave this empty and anyone with a Google account can sign in — they'd
+// each get their own private, empty tracker, but they'd get in.
+//
+// To lock it to you alone:
+//   1. Deploy, sign in once, and copy the ID from the "account id" chip
+//      at the bottom of the page (click it to copy).
+//   2. Paste it below, e.g.  const OWNER_UIDS = ['aB3xY...'];
+//   3. Paste the same ID into firestore.rules and publish those too.
+//
+// Step 3 is the one that actually matters — the list below is a locked
+// front door, the rules are the locked safe.
+// =====================================================================
+const OWNER_UIDS = [];
+const KEY_PREFIX = 'kade';
+
+const FIREBASE_CONFIGURED = !PREVIEW_MODE && firebaseConfig.apiKey !== "YOUR_API_KEY";
+let db = null;
+let _resolveUid, _uidResolved = false;
+const uidReady = new Promise(r => { _resolveUid = r; });
+let _authState = 'signedout', _userEmail = '', _userUid = '';
+
+const memoryStore = new Map();
+const previewStore = (typeof window !== 'undefined' && window.storage) ? window.storage : null;
+const PREVIEW_PERSISTS = !!previewStore;
+
+const storage = {
+  async get(key) {
+    if (PREVIEW_MODE) {
+      if (previewStore) {
+        try { const r = await previewStore.get(key); return r ? r.value : null; }
+        catch (e) { return null; }
+      }
+      return memoryStore.has(key) ? memoryStore.get(key) : null;
+    }
+    if (!FIREBASE_CONFIGURED) return null;
+    const uid = await uidReady;
+    if (!uid || !db) return null;
+    const snap = await db.collection('users').doc(uid).collection(COLLECTION).doc(key).get();
+    return snap.exists ? snap.data().value : null;
+  },
+  async set(key, value) {
+    if (PREVIEW_MODE) {
+      memoryStore.set(key, value);
+      if (previewStore) { try { await previewStore.set(key, value); } catch (e) {} }
+      return;
+    }
+    if (!FIREBASE_CONFIGURED) return;
+    const uid = await uidReady;
+    if (!uid || !db) return;
+    await db.collection('users').doc(uid).collection(COLLECTION).doc(key).set({ value, updatedAt: Date.now() });
+  }
+};
+const storageAvailable = PREVIEW_MODE || FIREBASE_CONFIGURED;
+
+async function load(key, fallback) {
+  if (!storageAvailable) return fallback;
+  try {
+    const v = await storage.get(key);
+    if (v === null || v === undefined) return fallback;
+    return JSON.parse(v);
+  } catch (e) { return fallback; }
+}
+async function save(key, value) {
+  if (!storageAvailable) return;
+  try { await storage.set(key, JSON.stringify(value)); } catch (e) {}
+}
+
+function renderSyncBadge() {
+  const chip = document.getElementById('sync-chip');
+  const text = document.getElementById('sync-text');
+  const out = document.getElementById('sign-out-btn');
+  if (!chip || !text) return;
+  chip.classList.remove('warn');
+  if (out) out.style.display = 'none';
+
+  if (PREVIEW_MODE) {
+    if (!PREVIEW_PERSISTS) chip.classList.add('warn');
+    text.textContent = PREVIEW_PERSISTS ? 'preview — saving locally' : 'preview — this session only';
+  } else if (!FIREBASE_CONFIGURED) {
+    chip.classList.add('warn'); text.textContent = 'not connected';
+  } else if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    chip.classList.add('warn'); text.textContent = 'offline';
+  } else if (_authState === 'synced') {
+    text.textContent = _userEmail ? `signed in as ${_userEmail}` : 'signed in';
+    if (out) out.style.display = 'inline-flex';
+  } else if (_authState === 'denied') {
+    chip.classList.add('warn'); text.textContent = 'not authorised';
+  } else {
+    chip.classList.add('warn'); text.textContent = 'sign-in required';
+  }
+}
+
+function showGate() {
+  if (PREVIEW_MODE) return hideGate();
+  document.getElementById('auth-overlay').classList.add('show');
+  document.getElementById('app-card').style.visibility = 'hidden';
+}
+function hideGate() {
+  document.getElementById('auth-overlay').classList.remove('show');
+  document.getElementById('app-card').style.visibility = 'visible';
+}
+
+// Someone signed in successfully, but they aren't on the owner list.
+function showDenied(user) {
+  const overlay = document.getElementById('auth-overlay');
+  overlay.classList.add('show');
+  document.getElementById('app-card').style.visibility = 'hidden';
+  document.getElementById('sign-in-btn').style.display = 'none';
+  const err = document.getElementById('auth-error');
+  err.innerHTML = `Signed in as ${esc(user.email || 'that account')}, but this tracker is private.`;
+  err.classList.add('show');
+  const out = document.getElementById('denied-signout');
+  if (out) out.style.display = 'inline-flex';
+}
+
+function isOwner(user) {
+  return OWNER_UIDS.length === 0 || OWNER_UIDS.includes(user.uid);
+}
+
+window.addEventListener('online', renderSyncBadge);
+window.addEventListener('offline', renderSyncBadge);
+
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src));
+    document.head.appendChild(s);
+  });
+}
+
+async function startFirebase() {
+  const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  await loadScript(base + 'firebase-app-compat.js');
+  await Promise.all([
+    loadScript(base + 'firebase-auth-compat.js'),
+    loadScript(base + 'firebase-firestore-compat.js')
+  ]);
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.firestore();
+
+  const auth = firebase.auth();
+  // LOCAL persistence keeps you signed in between visits.
+  await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+
+  const btn = document.getElementById('sign-in-btn');
+  const err = document.getElementById('auth-error');
+
+  // If we came back from a redirect sign-in, surface any error it produced.
+  auth.getRedirectResult().catch(e => {
+    console.error('Redirect sign-in failed:', e);
+    err.textContent = 'Sign-in failed. Please try again.';
+    err.classList.add('show');
+  });
+
+  auth.onAuthStateChanged(user => {
+    if (user) {
+      if (!isOwner(user)) {
+        // Never resolve the uid promise — nothing will read or write.
+        _authState = 'denied';
+        showDenied(user);
+        renderSyncBadge();
+        return;
+      }
+      if (!_uidResolved) { _resolveUid(user.uid); _uidResolved = true; }
+      _authState = 'synced'; _userEmail = user.email || '';
+      _userUid = user.uid;
+      showAccountChip(user.uid);
+      hideGate();
+    } else {
+      _authState = 'signedout'; _userEmail = ''; _userUid = '';
+      showGate();
+    }
+    renderSyncBadge();
+  });
+
+  btn.disabled = false;
+  btn.textContent = 'Sign in with Google ✦';
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    err.classList.remove('show');
+    const provider = new firebase.auth.GoogleAuthProvider();
+    try {
+      await auth.signInWithPopup(provider);
+    } catch (e) {
+      // Some browsers (iOS in-app views, strict blockers) refuse popups.
+      // Fall back to a full-page redirect rather than dead-ending.
+      const fallback = [
+        'auth/popup-blocked',
+        'auth/popup-closed-by-user',
+        'auth/cancelled-popup-request',
+        'auth/operation-not-supported-in-this-environment'
+      ].includes(e.code);
+      if (fallback) {
+        try { return await auth.signInWithRedirect(provider); }
+        catch (e2) { console.error('Redirect sign-in failed:', e2); }
+      }
+      console.error('Sign-in failed:', e);
+      err.textContent = e.code === 'auth/unauthorized-domain'
+        ? 'This domain isn\u2019t authorised in Firebase. Add it under Authentication → Settings → Authorized domains.'
+        : 'Sign-in failed. Please try again.';
+      err.classList.add('show');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('sign-out-btn').addEventListener('click', () => auth.signOut());
+  document.getElementById('denied-signout').addEventListener('click', () => {
+    auth.signOut().then(() => window.location.reload());
+  });
+}
+
+// Shows your Firebase user ID in the footer. Click to copy — this is the
+// string you paste into OWNER_UIDS and firestore.rules to lock things down.
+function showAccountChip(uid) {
+  const chip = document.getElementById('account-chip');
+  if (!chip) return;
+  chip.style.display = 'inline-flex';
+  chip.textContent = OWNER_UIDS.length ? 'account id ✓' : 'account id — click to copy';
+  chip.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(uid);
+      chip.textContent = '✦ copied';
+    } catch (e) {
+      // Clipboard blocked (http, or an older browser) — show it instead.
+      chip.textContent = uid;
+    }
+    setTimeout(() => {
+      chip.textContent = OWNER_UIDS.length ? 'account id ✓' : 'account id — click to copy';
+    }, 4000);
+  };
+}
+
+if (PREVIEW_MODE) {
+  hideGate();
+} else if (!FIREBASE_CONFIGURED) {
+  showGate();
+  const err = document.getElementById('auth-error');
+  err.textContent = 'Firebase isn\u2019t configured yet.'; err.classList.add('show');
+} else {
+  showGate();
+  startFirebase().catch(e => {
+    console.error(e);
+    const err = document.getElementById('auth-error');
+    err.textContent = 'Could not reach Firebase. Check your connection and reload.';
+    err.classList.add('show');
+  });
+}
+renderSyncBadge();
+
+// =====================================================================
+// THE TWO WITCHES
+// =====================================================================
+const WITCHES = [
+  { id: 'kirra', name: 'Kirra', tag: 'quiet & watchful', avatar: 'kirra-avatar.svg', fallback: '🐿️' },
+  { id: 'oisin', name: 'Oisin', tag: 'the butterfly bumbler', avatar: 'oisin-avatar.svg', fallback: '🐢' }
+];
+
+// =====================================================================
+// GAME DATA — standard Koriko
+// =====================================================================
+const SKILLS = ['power', 'craft', 'care', 'lore'];
+
+function diceFor(lessons) {
+  if (lessons >= 6) return 1;
+  if (lessons >= 3) return 2;
+  return 3;
+}
+
+const SUIT_SKILLS = { Wands: 'craft or power', Cups: 'care or lore', Swords: 'power or lore', Coins: 'craft or care' };
+const SUIT_THEMES = { Wands: 'ambition & expression', Cups: 'community & tradition', Swords: 'influence & conflict', Coins: 'work & wealth' };
+
+const CONFIDANTS = [
+  { n: '0',     name: 'The Fool',           suit: 'Swords',  skills: 'care or craft' },
+  { n: 'I',     name: 'The Magician',       suit: 'Wands',   skills: 'power or craft' },
+  { n: 'II',    name: 'The High Priestess', suit: 'Wands',   skills: 'craft or lore' },
+  { n: 'III',   name: 'The Empress',        suit: 'Swords',  skills: 'craft or lore' },
+  { n: 'IV',    name: 'The Emperor',        suit: 'Swords',  skills: 'power or lore' },
+  { n: 'V',     name: 'The Hierophant',     suit: 'Cups',    skills: 'craft or lore' },
+  { n: 'VI',    name: 'The Lovers',         suit: 'Cups',    skills: 'care or power' },
+  { n: 'VII',   name: 'The Chariot',        suit: 'Coins',   skills: 'power or craft' },
+  { n: 'VIII',  name: 'Strength',           suit: 'Cups',    skills: 'care or power' },
+  { n: 'IX',    name: 'The Hermit',         suit: 'Wands',   skills: 'care or lore' },
+  { n: 'X',     name: 'Wheel of Fortune',   suit: 'Special', skills: 'craft or power', note: 'Arrives when you first stack 21 dice.' },
+  { n: 'XI',    name: 'Justice',            suit: 'Swords',  skills: 'power or lore' },
+  { n: 'XII',   name: 'The Hanged One',     suit: 'Cups',    skills: 'craft or care' },
+  { n: 'XIII',  name: 'Death',              suit: 'Special', skills: 'care or power', note: 'Autumn bonus.' },
+  { n: 'XIV',   name: 'Temperance',         suit: 'Coins',   skills: 'care or lore' },
+  { n: 'XV',    name: 'The Devil',          suit: 'Special', skills: 'power or craft', note: 'Summer bonus.' },
+  { n: 'XVI',   name: 'The Tower',          suit: 'Special', skills: 'power or care', note: 'Consequence 1, second time.' },
+  { n: 'XVII',  name: 'The Star',           suit: 'Coins',   skills: 'care or craft' },
+  { n: 'XVIII', name: 'The Moon',           suit: 'Wands',   skills: 'care or lore' },
+  { n: 'XIX',   name: 'The Sun',            suit: 'Coins',   skills: 'craft or care' },
+  { n: 'XX',    name: 'Judgement',          suit: 'Special', skills: 'any skill', note: 'Consequence 2, second time.' },
+  { n: 'XXI',   name: 'The World',          suit: 'Special', skills: 'any skill', note: 'Spring bonus.' }
+];
+
+const SUIT_DECK_MAJORS = {
+  Wands:  ['The Magician', 'The High Priestess', 'The Hermit', 'The Moon'],
+  Cups:   ['The Hierophant', 'Strength', 'The Lovers', 'The Hanged One'],
+  Swords: ['The Fool', 'The Empress', 'The Emperor', 'Justice'],
+  Coins:  ['The Chariot', 'Temperance', 'The Star', 'The Sun']
+};
+
+const R = new Set([0, 3, 5, 6, 9, 10, 12, 15]);
+function grid(names) { return names.map((name, i) => ({ name, risky: R.has(i) })); }
+
+const D6 = ['1','2','3','4','5','6'];
+
+// Kept for later — the Reference tab that displayed this was removed.
+const CONSEQUENCES = [
+  { n: '1', text: 'A shadowy blur averts disaster and vanishes. Second time you roll this, add The Tower to your circle.' },
+  { n: '2', text: 'You messed up and word travels. Second time you roll this, add Judgement to your circle.' },
+  { n: '3', text: 'You nearly lost control. Next time you add dice to your tower, stack twice as many.' },
+  { n: '4', text: 'A confidant swoops in. You may put their card on top of your volume deck.' },
+  { n: '5', text: 'Damage, but nothing irreversible. Write a new lesson under the skill you were using.' },
+  { n: '6', text: 'A big mess, nobody hurt. Write a new lesson under the skill you were using.' }
+];
+
+const VOLUMES = [
+  {
+    id: 'departure', numeral: 'Volume I', name: 'Departure', kind: 'departure',
+    sub: 'Build your witch, say goodbye, fly.',
+    setupTitle: 'How Departure works',
+    setupHtml: `
+      <p>Departure runs on its own rules — no volume deck and no twist grid. Work through the sections in Chapter II.</p>
+      <ul>
+        <li><b>About me</b> and <b>My story</b> — fill-in-the-blank bio and setup, one journal entry each.</li>
+        <li><b>Farewell</b> — two days at home. Each day, roll two dice: one Reflection, one Encounter. You can always shift a result.</li>
+        <li><b>Take flight</b> — choose one Goodbye.</li>
+        <li><b>Journey</b> — two days on the road, same structure.</li>
+        <li><b>Koriko</b> — choose an Approach and a Welcome.</li>
+        <li><b>Rest &amp; Letter</b> — rest thirty seconds, write a lesson, write the first letter home.</li>
+      </ul>
+      <p>Dice get <i>rolled</i> here, not stacked. The tower doesn't start until Arrival.</p>`,
+    rest: { time: 'Rest for thirty seconds', coda: 'Humble roof', reflections: ['Journey', 'Why here?', 'Advice', 'Small talk', 'Fiction'] },
+    entries: [
+      { key: 'about-me', title: 'About me', fields: [{ k: 'journal', label: 'Journal entry', type: 'textarea', tall: true, ph: 'My name is…' }] },
+      { key: 'my-story', title: 'My story', fields: [{ k: 'journal', label: 'Journal entry', type: 'textarea', tall: true, ph: "I'm writing this from…" }] },
+      { key: 'farewell-1', title: 'Farewell — first day', fields: [
+        { k: 'reflection', label: 'Reflection', type: 'select', options: D6 },
+        { k: 'encounter', label: 'Encounter', type: 'select', options: D6 },
+        { k: 'journal', label: 'Journal entry', type: 'textarea' } ] },
+      { key: 'farewell-2', title: 'Farewell — second day', fields: [
+        { k: 'reflection', label: 'Reflection', type: 'select', options: D6 },
+        { k: 'encounter', label: 'Encounter', type: 'select', options: D6 },
+        { k: 'journal', label: 'Journal entry', type: 'textarea' } ] },
+      { key: 'take-flight', title: 'Take flight', fields: [
+        { k: 'goodbye', label: 'Goodbye', type: 'select', options: ['A crowd','A feast','A pair','Alone'], summary: true },
+        { k: 'journal', label: 'Journal entry', type: 'textarea' } ] },
+      { key: 'journey-1', title: 'Journey — first day', fields: [
+        { k: 'reflection', label: 'Reflection', type: 'select', options: D6 },
+        { k: 'encounter', label: 'Encounter', type: 'select', options: D6 },
+        { k: 'journal', label: 'Journal entry', type: 'textarea' } ] },
+      { key: 'journey-2', title: 'Journey — second day', fields: [
+        { k: 'reflection', label: 'Reflection', type: 'select', options: D6 },
+        { k: 'encounter', label: 'Encounter', type: 'select', options: D6 },
+        { k: 'journal', label: 'Journal entry', type: 'textarea' } ] },
+      { key: 'koriko', title: 'Koriko', fields: [
+        { k: 'approach', label: 'Approach', type: 'select', options: ['Guided by nature','Led by crowds','Drawn to the buzz','Taken by surprise'], summary: true },
+        { k: 'welcome', label: 'Welcome', type: 'select', options: ['Curiosity','Indifference','Apprehension','Chaos'], summary: true },
+        { k: 'journal', label: 'Journal entry', type: 'textarea' } ] }
+    ]
+  },
+  {
+    id: 'arrival', numeral: 'Volume II', name: 'Arrival', kind: 'volume', draws: 7,
+    sub: 'The first few weeks in the city. Eight cards, no confidants yet.',
+    setupTitle: 'Setting intentions for Arrival',
+    setupHtml: `<p>When you build your volume deck:</p><ul><li>Add two cards from each suit deck.</li></ul>
+      <p>Shuffle those eight together. You'll draw seven, so one card stays undrawn.</p>`,
+    twists: grid(['your first test','a warm welcome','alone in a crowd','a rooftop chase','morning routine','a rude awakening','prove him wrong','feeling homesick','renewed ambition','a naive mistake','genuinely scary','planting seeds','up to your knees','late night flight','the last time you saw it','set off a spark']),
+    bonuses: [
+      { name: 'Push yourself', desc: 'Next time you stack, add two extra dice. Succeed and you may record a second lesson under any skill.' },
+      { name: 'Take a break', desc: 'Remove up to six dice from your tower, restacking as needed.' }
+    ],
+    rest: { time: 'Rest for one minute', coda: 'A place to stay', reflections: ['First job','Cadences','Adrift','Small talk','Fiction'] }
+  },
+  {
+    id: 'spring', numeral: 'Volume III', name: 'Spring', kind: 'volume', draws: 7,
+    sub: 'The city wakes up. Now you choose where attention goes.',
+    setupTitle: 'Setting intentions for Spring',
+    setupHtml: `<p>When you build your volume deck:</p><ul>
+      <li>Choose two suit decks, adding two cards from each.</li>
+      <li>Add one card from each of the other two suit decks.</li>
+      <li>Choose two, three or four confidants from your circle.</li></ul>
+      <p>Eight to ten cards. The more confidants you add, the less room for anything else.</p>`,
+    twists: grid(['a new approach','first of the season','tender beginning','the winds of change','your reflection in glass','running rampant','your worst fear','spring cleaning','pressure to party','better left buried','sudden downpour','the way they talk','it hurts to watch','waiting for sunshine',"what you won't reveal",'the old ways']),
+    bonuses: [
+      { name: 'Special confidant', desc: 'Put The World on top of your volume deck. Draw one extra card this volume.' },
+      { name: 'Additional hangout', desc: 'Put a confidant from your circle on top of your volume deck. Draw one extra card this volume.' }
+    ],
+    rest: { time: 'Rest for one minute', coda: 'Reputation', reflections: ['Training','Uniform','Lonely','Small talk','Fiction'] }
+  },
+  {
+    id: 'summer', numeral: 'Volume IV', name: 'Summer', kind: 'volume', draws: 8,
+    sub: 'Summer is long — one extra card, and room for more people in it.',
+    setupTitle: 'Setting intentions for Summer',
+    setupHtml: `<p>When you build your volume deck:</p><ul>
+      <li>Choose two suit decks, adding two cards from each.</li>
+      <li>Add one card from each of the other two suit decks.</li>
+      <li>Choose three, four or five confidants from your circle.</li></ul>
+      <p>Summer is long — draw one extra card, eight in total.</p>`,
+    twists: grid(['sleepless night','sun-kissed skin','under the stars','unending heatwave','outdoor cooking','riding the wave','a road trip','the fruit seller','cool water','scorching passions','flash floods','spur of the moment','chasing storms','summer solstice','where you rest','unfamiliar waters']),
+    bonuses: [
+      { name: 'Special confidant', desc: 'Put The Devil on top of your volume deck. Draw one extra card this volume.' },
+      { name: 'Additional hangout', desc: 'Put a confidant from your circle on top of your volume deck. Draw one extra card this volume.' }
+    ],
+    rest: { time: 'Rest for two minutes', coda: 'Recognition', reflections: ['Friendship','Adventure','Leisure time','Small talk','Fiction'] }
+  },
+  {
+    id: 'autumn', numeral: 'Volume V', name: 'Autumn', kind: 'volume', draws: 7,
+    sub: 'Things narrow. One suit takes the lead, and the bonus on offer is a goodbye.',
+    setupTitle: 'Setting intentions for Autumn',
+    setupHtml: `<p>When you build your volume deck:</p><ul>
+      <li>Choose one suit deck and add three cards from it.</li>
+      <li>Add four cards from the other suit decks, at least one from each.</li>
+      <li>Choose two, three or four confidants from your circle.</li></ul>`,
+    twists: grid(['scary stories','when you let it go','under a blanket','midnight malady','closing doors','thinning of the veil','turning rotten','surprising affection','harvest season','wild weather','unquiet spirits','a feast to celebrate','a dulled blade','wear and tear','if you look inside','lost in the fog']),
+    bonuses: [
+      { name: 'Special confidant', desc: 'Put Death on top of your volume deck. Draw one extra card this volume.' },
+      { name: 'Saying goodbye', desc: 'Remove a confidant from your circle. Write a lesson for any skill if it fits.' }
+    ],
+    rest: { time: 'Rest for two minutes', coda: 'Balance', reflections: ['Competence','Renewal','Self-reliance','Small talk','Fiction'] }
+  },
+  {
+    id: 'winter', numeral: 'Volume VI', name: 'Winter', kind: 'volume', draws: 6,
+    sub: 'Winter slows us down — one fewer card, so two go undrawn.',
+    setupTitle: 'Setting intentions for Winter',
+    setupHtml: `<p>When you build your volume deck:</p><ul>
+      <li>Choose one suit deck and add three cards from it.</li>
+      <li>Choose up to four confidants from your circle.</li>
+      <li>Add cards from the other suit decks until you have eight total.</li></ul>
+      <p>Winter slows us down — draw one fewer card, six in total.</p>`,
+    twists: grid(['frosty reception','bracing winds','a warm embrace','it all comes out','ugly sweater','ominous return','freezing to death','the last gasp','clearing a path','the same mistake','out of the darkness','a cloak of ash','sinking beneath','a silent night','the first time you realised','learned it too late']),
+    bonuses: [
+      { name: 'Take a break', desc: 'Remove up to six dice from your tower, restacking as needed.' },
+      { name: 'Additional hangout', desc: 'Put a confidant from your circle on top of your volume deck. Draw one extra card this volume.' }
+    ],
+    rest: { time: 'Rest for three minutes', coda: 'Present', reflections: ['Seasonal','Hooks','Best teacher','Small talk','Fiction'] }
+  },
+  {
+    id: 'years-end', numeral: 'Volume VII', name: "Year's End", kind: 'volume', draws: 5,
+    sub: 'Seven cards, five draws. The last letter is the ending.',
+    setupTitle: "Setting intentions for Year's End",
+    setupHtml: `<p>When you build your volume deck, for the last time:</p><ul>
+      <li>Choose one suit deck and add three cards from it.</li>
+      <li>Choose up to five confidants from your circle.</li>
+      <li>Add cards from the other suit decks until you have seven total.</li></ul>
+      <p>These final days are fleeting — draw two fewer cards, five in total.</p>`,
+    twists: grid(['your final test','never forget','already forgotten','your true self','looking back','how you really feel','how they really feel','looking ahead','more to discover','making amends','breaking traditions','one last look','out of nowhere','opening shop','closing down','out of time']),
+    bonuses: [
+      { name: 'Additional hangout', desc: 'Put a confidant from your circle on top of your volume deck. Draw one extra card this volume.' },
+      { name: 'Second chance', desc: 'Choose or draw a card you previously discarded and put it on top of your volume deck. Draw one extra card this volume.' }
+    ],
+    rest: { time: 'Rest for three minutes', coda: 'Decision time', reflections: ['Home comforts','City living','Moving on','Real talk','Non-fiction'] }
+  }
+];
+
+const ARROW_SVG = 'M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z';
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+function slug(s) { return String(s).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function wk(witch, ...parts) { return [KEY_PREFIX, witch.id, ...parts].join(':'); }
+function panelId(witch, tabId) { return `panel-${witch.id}-${tabId}`; }
+
+const state = {};
+WITCHES.forEach(w => {
+  state[w.id] = {
+    tower: { dice: 0, wheelTaken: false },
+    skills: { power: 0, craft: 0, care: 0, lore: 0 },
+    circle: {},
+    towerViews: [],   // every tower widget for this witch repaints together
+    skillViews: []
+  };
+});
+const registry = {};
+
+// =====================================================================
+// SHARED PIECES
+// =====================================================================
+function sectionLabel(text) {
+  const d = document.createElement('div');
+  d.className = 'section-label';
+  d.textContent = text;
+  return d;
+}
+
+function blockEl(labelText, contentEl) {
+  const s = document.createElement('section');
+  s.className = 'block';
+  if (labelText) s.appendChild(sectionLabel(labelText));
+  if (contentEl) s.appendChild(contentEl);
+  return s;
+}
+
+function expandoEl(title, innerHtml) {
+  const card = document.createElement('div');
+  card.className = 'entry-card';
+  card.innerHTML = `
+    <div class="entry-header" role="button" tabindex="0">
+      <span class="entry-title">${esc(title)}</span>
+      <span class="entry-chevron">▾</span>
+    </div>
+    <div class="entry-body" style="font-size:0.8rem;line-height:1.65;color:var(--ink-light);">${innerHtml}</div>`;
+  const body = card.querySelector('.entry-body');
+  body.querySelectorAll('ul').forEach(u => { u.style.margin = '0.4rem 0 0.5rem 1.1rem'; });
+  body.querySelectorAll('p').forEach(p => { p.style.marginBottom = '0.45rem'; });
+  const head = card.querySelector('.entry-header');
+  const t = () => card.classList.toggle('open');
+  head.addEventListener('click', t);
+  head.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  return card;
+}
+
+function buildEntry({ storageKey, num, title, fields, extra }) {
+  const card = document.createElement('div');
+  card.className = 'entry-card' + (extra ? ' extra' : '');
+
+  const html = fields.map(f => {
+    const label = `<span class="field-label">${esc(f.label)}</span>`;
+    if (f.type === 'textarea') {
+      return `<div class="field">${label}<textarea class="f-textarea ${f.tall ? 'tall' : ''}" data-field="${f.k}" placeholder="${esc(f.ph || '')}" disabled></textarea></div>`;
+    }
+    if (f.type === 'select') {
+      const opts = ['<option value="">—</option>'].concat(f.options.map(o => `<option value="${esc(o)}">${esc(o)}</option>`)).join('');
+      return `<div class="field">${label}<select class="f-select" data-field="${f.k}" disabled>${opts}</select></div>`;
+    }
+    return `<div class="field">${label}<input class="f-input" type="text" data-field="${f.k}" placeholder="${esc(f.ph || '')}" disabled></div>`;
+  });
+
+  const rowF = [], blockF = [];
+  fields.forEach((f, i) => (f.type === 'textarea' ? blockF : rowF).push(html[i]));
+  const body = (rowF.length ? `<div class="field-row">${rowF.join('')}</div>` : '') + blockF.join('');
+
+  card.innerHTML = `
+    <div class="entry-header" role="button" tabindex="0">
+      ${num !== null && num !== undefined ? `<span class="entry-num">${esc(num)}</span>` : ''}
+      <span class="entry-title">${esc(title)}</span>
+      <span class="entry-chevron">▾</span>
+    </div>
+    <div class="entry-body">
+      <div class="entry-toolbar">
+        <button class="tool-btn" data-action="edit" type="button">✎ edit</button>
+        <button class="tool-btn" data-action="save" type="button" style="display:none;">✦ save</button>
+      </div>
+      ${body}
+      <div class="save-badge" data-savebadge>✦ saved</div>
+    </div>`;
+
+  const head = card.querySelector('.entry-header');
+  const toggle = () => card.classList.toggle('open');
+  head.addEventListener('click', toggle);
+  head.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+
+  const inputs = card.querySelectorAll('[data-field]');
+  const badge = card.querySelector('[data-savebadge]');
+  const editBtn = card.querySelector('[data-action="edit"]');
+  const saveBtn = card.querySelector('[data-action="save"]');
+  const titleEl = card.querySelector('.entry-title');
+  const sumKeys = fields.filter(f => f.summary).map(f => f.k);
+
+  function updatePreview() {
+    if (!sumKeys.length) return;
+    const bits = sumKeys.map(key => {
+      const el = card.querySelector(`[data-field="${key}"]`);
+      return el ? el.value.trim() : '';
+    }).filter(Boolean);
+    titleEl.textContent = bits.length ? `${title} — ${bits.join(' · ')}` : title;
+  }
+
+  editBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    inputs.forEach(i => i.disabled = false);
+    editBtn.style.display = 'none';
+    saveBtn.style.display = '';
+    card.classList.add('open');
+    if (inputs[0]) inputs[0].focus();
+  });
+
+  let t;
+  saveBtn.addEventListener('click', async e => {
+    e.stopPropagation();
+    updatePreview();
+    inputs.forEach(i => i.disabled = true);
+    editBtn.style.display = '';
+    saveBtn.style.display = 'none';
+    if (!storageAvailable) { badge.textContent = 'not saved'; badge.classList.add('show'); return; }
+    const data = {};
+    inputs.forEach(i => { data[i.dataset.field] = i.value; });
+    try {
+      await storage.set(storageKey, JSON.stringify(data));
+      badge.textContent = '✦ saved';
+      badge.classList.add('show');
+      clearTimeout(t);
+      t = setTimeout(() => badge.classList.remove('show'), 1800);
+    } catch (err) {
+      badge.textContent = 'could not save';
+      badge.classList.add('show');
+    }
+  });
+
+  load(storageKey, null).then(data => {
+    if (!data) return;
+    inputs.forEach(i => { if (data[i.dataset.field]) i.value = data[i.dataset.field]; });
+    updatePreview();
+  });
+
+  return card;
+}
+
+// =====================================================================
+// DICE TOWER — several views, one shared value per witch
+// =====================================================================
+function paintTower(witch) {
+  const st = state[witch.id];
+  st.towerViews.forEach(v => v());
+}
+
+function buildTower(witch) {
+  const st = state[witch.id];
+  const wrap = document.createElement('div');
+  wrap.className = 'dice-tower';
+  wrap.innerHTML = `
+    <div class="dice-tower-track">
+      <button class="dice-tower-btn btn-up" type="button" title="Add die" aria-label="Add a die to ${esc(witch.name)}'s tower">
+        <svg viewBox="0 0 24 24"><path d="${ARROW_SVG}" transform="rotate(-90 12 12)"/></svg>
+      </button>
+      <div class="dice-tower-track-bg"></div>
+      <div class="dice-tower-fill"></div>
+      <button class="dice-tower-btn btn-down" type="button" title="Remove die" aria-label="Remove a die from ${esc(witch.name)}'s tower">
+        <svg viewBox="0 0 24 24"><path d="${ARROW_SVG}" transform="rotate(90 12 12)"/></svg>
+      </button>
+    </div>
+    <div class="dice-tower-count">0</div>
+    <div class="dice-tower-icon"><img src="dice-icon.svg" alt="" style="width:20px;height:20px;" onerror="this.replaceWith(document.createTextNode('🎲'))"></div>
+    <button class="dice-collapse" type="button">collapsed</button>`;
+
+  const fill = wrap.querySelector('.dice-tower-fill');
+  const count = wrap.querySelector('.dice-tower-count');
+
+  function paint() {
+    count.textContent = st.tower.dice;
+    fill.style.height = Math.min(100, (st.tower.dice / 21) * 100) + '%';
+  }
+  st.towerViews.push(paint);
+
+  wrap.querySelector('.btn-up').addEventListener('click', () => {
+    st.tower.dice += 1; paintTower(witch); save(wk(witch, 'tower'), st.tower);
+  });
+  wrap.querySelector('.btn-down').addEventListener('click', () => {
+    st.tower.dice = Math.max(0, st.tower.dice - 1); paintTower(witch); save(wk(witch, 'tower'), st.tower);
+  });
+  wrap.querySelector('.dice-collapse').addEventListener('click', () => {
+    if (st.tower.dice >= 21) st.tower.wheelTaken = true;
+    st.tower.dice = 0; paintTower(witch); save(wk(witch, 'tower'), st.tower);
+  });
+
+  paint();
+  return wrap;
+}
+
+function buildWheelNote(witch) {
+  const st = state[witch.id];
+  const note = document.createElement('div');
+  note.className = 'note-line';
+  function paint() {
+    if (st.tower.dice >= 21 && !st.tower.wheelTaken) {
+      note.textContent = '✦ Twenty-one dice — put Wheel of Fortune on top of the volume deck and draw one extra card.';
+      note.classList.add('show');
+    } else if (st.tower.dice >= 21) {
+      note.textContent = '✦ Twenty-one dice, and the Wheel has already turned once.';
+      note.classList.add('show');
+    } else note.classList.remove('show');
+  }
+  st.towerViews.push(paint);
+  paint();
+  return note;
+}
+
+// =====================================================================
+// SKILLS
+// =====================================================================
+function buildSkills(witch) {
+  const st = state[witch.id];
+  const strip = document.createElement('div');
+  strip.className = 'skills-strip';
+
+  function paint() {
+    strip.innerHTML = '';
+    SKILLS.forEach(name => {
+      const lessons = st.skills[name];
+      const d = diceFor(lessons);
+      const box = document.createElement('div');
+      box.className = 'skill-box';
+      box.innerHTML = `
+        <div class="skill-name">${name}</div>
+        <div class="skill-stack">stack ${d} ${d === 1 ? 'die' : 'dice'}</div>
+        <div class="skill-row">
+          <button class="step-btn" data-op="minus" type="button" aria-label="Remove a ${name} lesson from ${esc(witch.name)}">−</button>
+          <span class="skill-count">${lessons}</span>
+          <button class="step-btn" data-op="plus" type="button" aria-label="Add a ${name} lesson to ${esc(witch.name)}">+</button>
+        </div>
+        <div class="skill-lessons-label">lessons</div>`;
+      box.querySelectorAll('[data-op]').forEach(b => {
+        b.addEventListener('click', () => {
+          if (b.dataset.op === 'plus') st.skills[name] += 1;
+          else st.skills[name] = Math.max(0, st.skills[name] - 1);
+          paint();
+          save(wk(witch, 'skills'), st.skills);
+        });
+      });
+      strip.appendChild(box);
+    });
+  }
+  st.skillViews.push(paint);
+  paint();
+  return strip;
+}
+
+// =====================================================================
+// TWIST GRID
+// =====================================================================
+function buildBoard(vol, witch) {
+  const grid = document.createElement('div');
+  grid.className = 'twist-grid';
+
+  const key = wk(witch, vol.id, 'board');
+  let crossed = new Array(16).fill(false);
+
+  const alert = document.createElement('div');
+  alert.className = 'note-line';
+
+  function lines() {
+    let n = 0;
+    for (let r = 0; r < 4; r++) if ([0,1,2,3].every(c => crossed[r*4+c])) n++;
+    for (let c = 0; c < 4; c++) if ([0,1,2,3].every(r => crossed[r*4+c])) n++;
+    return n;
+  }
+  function paint() {
+    const n = lines();
+    if (n > 0) {
+      alert.textContent = n === 1
+        ? '✦ A line is complete — choose a bonus below and resolve it now.'
+        : `✦ ${n} lines complete. Only one bonus per volume.`;
+      alert.classList.add('show');
+    } else alert.classList.remove('show');
+  }
+
+  vol.twists.forEach((cell, idx) => {
+    const div = document.createElement('div');
+    div.className = 'twist-cell' + (cell.risky ? ' risky' : '');
+    div.setAttribute('role', 'button');
+    div.setAttribute('tabindex', '0');
+    div.innerHTML = `
+      <svg class="twist-slash" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="8" y1="8" x2="92" y2="92" stroke="#c8962a" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span class="twist-name">${esc(cell.name)}</span>
+      ${cell.risky ? '<span class="risky-tag">risky</span>' : ''}`;
+    const flip = () => {
+      crossed[idx] = !crossed[idx];
+      div.classList.toggle('slashed', crossed[idx]);
+      paint();
+      save(key, crossed);
+    };
+    div.addEventListener('click', flip);
+    div.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    grid.appendChild(div);
+  });
+
+  load(key, null).then(saved => {
+    if (Array.isArray(saved) && saved.length === 16) {
+      crossed = saved;
+      grid.querySelectorAll('.twist-cell').forEach((c, i) => c.classList.toggle('slashed', crossed[i]));
+    }
+    paint();
+  });
+
+  grid._getCrossed = () => crossed;
+  grid._alert = alert;
+  return grid;
+}
+
+// =====================================================================
+// BONUSES
+// =====================================================================
+function buildBonuses(vol, witch) {
+  const wrap = document.createElement('div');
+  wrap.className = 'choice-grid';
+  const key = wk(witch, vol.id, 'bonus');
+  let chosen = null;
+
+  const nodes = vol.bonuses.map((b, i) => {
+    const div = document.createElement('div');
+    div.className = 'choice-card';
+    div.setAttribute('role', 'button');
+    div.setAttribute('tabindex', '0');
+    div.innerHTML = `
+      <span class="choice-check">✦</span>
+      <div class="choice-name">${esc(b.name)}</div>
+      <div class="choice-prompt">${esc(b.desc)}</div>`;
+    const pick = () => {
+      chosen = (chosen === i) ? null : i;
+      nodes.forEach((n, j) => n.classList.toggle('chosen', chosen === j));
+      save(key, chosen);
+    };
+    div.addEventListener('click', pick);
+    div.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    wrap.appendChild(div);
+    return div;
+  });
+
+  load(key, null).then(v => {
+    if (typeof v === 'number') { chosen = v; nodes.forEach((n, j) => n.classList.toggle('chosen', chosen === j)); }
+  });
+
+  wrap._getChosen = () => (chosen === null ? null : vol.bonuses[chosen].name);
+  return wrap;
+}
+
+// =====================================================================
+// DRAWS
+// =====================================================================
+const DRAW_FIELDS = [
+  { k: 'card', label: 'Card drawn', type: 'text', ph: 'e.g. The Moon', summary: true },
+  { k: 'prompt', label: 'Prompt', type: 'select', options: ['Moment','Meeting','Hangout','Crossroad'] },
+  { k: 'twist', label: 'Twist chosen', type: 'text', ph: 'e.g. morning routine' },
+  { k: 'skill', label: 'Skill used', type: 'select', options: ['power','craft','care','lore'] },
+  { k: 'journal', label: 'Journal entry', type: 'textarea', ph: 'What happened…' }
+];
+
+function buildDraws(vol, witch) {
+  const box = document.createElement('div');
+  const list = document.createElement('div');
+  box.appendChild(list);
+
+  const extraKey = wk(witch, vol.id, 'extra-draws');
+  let extras = 0;
+
+  function addDraw(i, isExtra) {
+    list.appendChild(buildEntry({
+      storageKey: wk(witch, vol.id, 'draw' + i),
+      num: i, title: 'Draw ' + i, fields: DRAW_FIELDS, extra: isExtra
+    }));
+  }
+
+  for (let i = 1; i <= vol.draws; i++) addDraw(i, false);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'add-entry-btn';
+  btn.textContent = '+ add an extra draw';
+  btn.addEventListener('click', () => {
+    extras += 1;
+    addDraw(vol.draws + extras, true);
+    save(extraKey, extras);
+  });
+  box.appendChild(btn);
+
+  load(extraKey, 0).then(n => {
+    const count = typeof n === 'number' ? n : 0;
+    for (let i = 1; i <= count; i++) { extras = i; addDraw(vol.draws + i, true); }
+  });
+
+  return box;
+}
+
+// =====================================================================
+// REST & LETTER
+// =====================================================================
+function buildRest(vol, witch) {
+  const wrap = document.createElement('div');
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'rest-toggle-btn';
+  btn.innerHTML = `<span class="btn-ornament">✦</span> Rest &amp; Letter <span class="rest-toggle-chevron">▾</span>`;
+  wrap.appendChild(btn);
+
+  const panel = document.createElement('div');
+  panel.className = 'rest-panel';
+  panel.innerHTML = `
+    <div class="rest-prompt-box"><p>${esc(vol.rest.time)}. Then write a lesson, and write home.</p></div>
+    <div class="coda-title">Coda — ${esc(vol.rest.coda)}</div>`;
+  wrap.appendChild(panel);
+
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('open');
+    panel.classList.toggle('open');
+  });
+
+  panel.appendChild(buildEntry({
+    storageKey: wk(witch, vol.id, 'rest'),
+    num: null,
+    title: 'Lesson, coda, reflections & letter',
+    fields: [
+      { k: 'lesson', label: 'Lesson written', type: 'text', ph: 'What the rest taught her' },
+      { k: 'coda', label: `Coda — ${vol.rest.coda}`, type: 'textarea' },
+      { k: 'ref1', label: 'First reflection', type: 'select', options: vol.rest.reflections },
+      { k: 'ref2', label: 'Second reflection', type: 'select', options: vol.rest.reflections },
+      { k: 'letter', label: 'Letter home', type: 'textarea', tall: true, ph: 'Dear mentor…' }
+    ]
+  }));
+
+  return wrap;
+}
+
+// =====================================================================
+// PANELS
+// =====================================================================
+function buildVolumePanel(vol, witch) {
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+  panel.id = panelId(witch, vol.id);
+
+  const tag = vol.kind === 'departure' ? '8 entries' : `${vol.draws} draw${vol.draws === 1 ? '' : 's'}`;
+  panel.innerHTML = `
+    <div class="panel-head">
+      <div class="volume-label">${esc(vol.numeral)}</div>
+      <div class="page-title">${esc(vol.name)}</div>
+      <div class="page-sub">${esc(vol.sub)}</div>
+      <div class="draw-tag">${tag}</div>
+    </div>`;
+
+  panel.appendChild(blockEl('Setup', expandoEl(vol.setupTitle, vol.setupHtml)));
+
+  const reg = registry[witch.id][vol.id] = {};
+
+  if (vol.kind === 'departure') {
+    const list = document.createElement('div');
+    vol.entries.forEach((e, i) => {
+      list.appendChild(buildEntry({
+        storageKey: wk(witch, vol.id, 'entry', e.key),
+        num: i + 1, title: e.title, fields: e.fields
+      }));
+    });
+    panel.appendChild(blockEl('Entries', list));
+  } else {
+    const board = buildBoard(vol, witch);
+    reg.board = board;
+
+    const row = document.createElement('div');
+    row.className = 'twist-and-dice';
+    row.appendChild(board);
+    row.appendChild(buildTower(witch));
+
+    const gridBlock = document.createElement('div');
+    gridBlock.appendChild(row);
+    gridBlock.appendChild(board._alert);
+    gridBlock.appendChild(buildWheelNote(witch));
+    panel.appendChild(blockEl('Twist Grid', gridBlock));
+
+    const bonuses = buildBonuses(vol, witch);
+    reg.bonuses = bonuses;
+    panel.appendChild(blockEl('Bonuses — one per volume', bonuses));
+
+    panel.appendChild(blockEl('Journal Entries', buildDraws(vol, witch)));
+  }
+
+  panel.appendChild(blockEl(null, buildRest(vol, witch)));
+  return panel;
+}
+
+function buildConfidant(c, witch) {
+  const id = slug(c.name);
+  const key = wk(witch, 'circle', id);
+  const st = { met: false, hangouts: 0, crossroad: false };
+  state[witch.id].circle[id] = st;
+
+  const div = document.createElement('div');
+  div.className = 'confidant';
+  div.innerHTML = `
+    <button class="met-bullet" type="button" aria-label="Mark ${esc(c.name)} as met by ${esc(witch.name)}"></button>
+    <div class="confidant-body">
+      <div class="confidant-name-row">
+        <span class="confidant-name">${esc(c.name)}</span>
+        <span class="confidant-meta">${esc(c.n)} · ${esc(c.skills)}</span>
+      </div>
+      ${c.note ? `<div class="confidant-note">${esc(c.note)}</div>` : ''}
+      <div class="hangout-row">
+        <span class="hangout-label">Hangouts</span>
+        <span class="pips"></span>
+        <button class="crossroad-btn" type="button">crossroad</button>
+      </div>
+    </div>`;
+
+  const bullet = div.querySelector('.met-bullet');
+  const pips = div.querySelector('.pips');
+  const cross = div.querySelector('.crossroad-btn');
+
+  [0, 1, 2].forEach(i => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pip';
+    b.setAttribute('aria-label', `Hangout ${i + 1}`);
+    b.addEventListener('click', () => {
+      st.hangouts = (st.hangouts === i + 1) ? i : i + 1;
+      paint(); save(key, st);
+    });
+    pips.appendChild(b);
+  });
+
+  function paint() {
+    bullet.classList.toggle('met', st.met);
+    div.classList.toggle('met-on', st.met);
+    Array.from(pips.children).forEach((p, i) => p.classList.toggle('on', i < st.hangouts));
+    cross.classList.toggle('unlocked', st.hangouts >= 3 && !st.crossroad);
+    cross.classList.toggle('done', st.crossroad);
+    cross.textContent = st.crossroad ? '✦ resolved' : (st.hangouts >= 3 ? 'ready' : 'crossroad');
+  }
+
+  bullet.addEventListener('click', () => { st.met = !st.met; paint(); save(key, st); });
+  cross.addEventListener('click', () => { st.crossroad = !st.crossroad; paint(); save(key, st); });
+
+  load(key, null).then(v => { if (v) { Object.assign(st, v); paint(); } });
+  paint();
+  return div;
+}
+
+function buildCirclePanel(witch) {
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+  panel.id = panelId(witch, 'circle');
+  panel.innerHTML = `
+    <div class="panel-head">
+      <div class="volume-label">Across the year</div>
+      <div class="page-title">Circle</div>
+      <div class="page-sub">Fill the bullet on meeting, tick a pip per hangout — three unlocks the crossroad.</div>
+    </div>`;
+
+  const suitList = document.createElement('div');
+  Object.keys(SUIT_DECK_MAJORS).forEach(suit => {
+    suitList.appendChild(buildEntry({
+      storageKey: wk(witch, 'suitdeck', slug(suit)),
+      num: null,
+      title: `${suit} — ${SUIT_SKILLS[suit]}`,
+      fields: [
+        { k: 'shuffled', label: 'Shuffled in', type: 'select', options: SUIT_DECK_MAJORS[suit], summary: true },
+        { k: 'ontop', label: 'On top', type: 'select', options: SUIT_DECK_MAJORS[suit], summary: true }
+      ]
+    }));
+  });
+  panel.appendChild(blockEl('Suit decks', suitList));
+
+  const holder = document.createElement('div');
+  ['Wands', 'Cups', 'Swords', 'Coins', 'Special'].forEach(suit => {
+    const h = document.createElement('div');
+    h.className = 'suit-head';
+    h.textContent = suit === 'Special' ? 'Special — kept aside' : `${suit} — ${SUIT_THEMES[suit]}`;
+    holder.appendChild(h);
+    CONFIDANTS.filter(c => c.suit === suit).forEach(c => holder.appendChild(buildConfidant(c, witch)));
+  });
+  panel.appendChild(blockEl('Confidants', holder));
+
+  return panel;
+}
+
+// =====================================================================
+// COLUMNS
+// =====================================================================
+const TABS = VOLUMES.map(v => ({ id: v.id, label: v.name }))
+  .concat([{ id: 'circle', label: 'Circle', util: true }]);
+
+function buildColumn(witch) {
+  registry[witch.id] = {};
+
+  const col = document.createElement('div');
+  col.className = `player-col ${witch.id}-col`;
+  col.innerHTML = `
+    <div class="avatar-wrap">
+      <div class="avatar ${witch.id}-avatar">
+        <img src="${esc(witch.avatar)}" alt="" onerror="this.replaceWith(document.createTextNode('${witch.fallback}'))">
+      </div>
+      <div class="player-name">${esc(witch.name)}</div>
+      <div class="player-tag">${esc(witch.tag)}</div>
+    </div>
+    <div class="mini-rule"></div>`;
+
+  col.appendChild(sectionLabel('Skills'));
+  col.appendChild(buildSkills(witch));
+
+  const tabsEl = document.createElement('div');
+  tabsEl.className = 'tabs';
+  tabsEl.setAttribute('role', 'tablist');
+  tabsEl.setAttribute('aria-label', `${witch.name}'s volumes`);
+  col.appendChild(tabsEl);
+
+  const panelsEl = document.createElement('div');
+  col.appendChild(panelsEl);
+
+  VOLUMES.forEach(v => panelsEl.appendChild(buildVolumePanel(v, witch)));
+  panelsEl.appendChild(buildCirclePanel(witch));
+
+  function show(tabId) {
+    tabsEl.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    panelsEl.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    const btn = tabsEl.querySelector(`[data-tab="${tabId}"]`);
+    const panel = panelsEl.querySelector(`[id="${panelId(witch, tabId)}"]`);
+    if (btn) btn.classList.add('active');
+    if (panel) panel.classList.add('active');
+  }
+
+  TABS.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'tab-btn' + (t.util ? ' util' : '');
+    b.type = 'button';
+    b.dataset.tab = t.id;
+    b.innerHTML = `<span class="tab-gem">✦</span>${esc(t.label)}`;
+    b.addEventListener('click', () => {
+      show(t.id);
+      save(wk(witch, 'meta', 'last-tab'), t.id);
+    });
+    tabsEl.appendChild(b);
+  });
+
+  show(TABS[0].id);
+  load(wk(witch, 'meta', 'last-tab'), null).then(id => {
+    if (id && TABS.some(t => t.id === id)) show(id);
+  });
+
+  // Restore the saved tower once every view for this witch exists.
+  load(wk(witch, 'tower'), null).then(v => {
+    if (v) { Object.assign(state[witch.id].tower, v); paintTower(witch); }
+  });
+  load(wk(witch, 'skills'), null).then(v => {
+    if (v) { Object.assign(state[witch.id].skills, v); state[witch.id].skillViews.forEach(f => f()); }
+  });
+
+  return col;
+}
+
+const gridEl = document.getElementById('players-grid');
+WITCHES.forEach(w => gridEl.appendChild(buildColumn(w)));
+
+// =====================================================================
+// BACKUP
+// =====================================================================
+function readEntries(root) {
+  const out = {};
+  root.querySelectorAll('.entry-card').forEach(el => {
+    const titleEl = el.querySelector('.entry-title');
+    const fields = el.querySelectorAll('[data-field]');
+    if (!titleEl || !fields.length) return;
+    const data = {};
+    fields.forEach(f => { data[f.dataset.field] = f.value; });
+    out[titleEl.textContent.trim()] = data;
+  });
+  return out;
+}
+
+function downloadBackup() {
+  const backup = { exportedAt: new Date().toISOString(), tracker: 'koriko-two-column', witches: {} };
+
+  WITCHES.forEach(witch => {
+    const st = state[witch.id];
+    const out = { tower: { ...st.tower }, skills: { ...st.skills }, circle: {}, volumes: {} };
+
+    CONFIDANTS.forEach(c => { out.circle[c.name] = { ...st.circle[slug(c.name)] }; });
+
+    VOLUMES.forEach(vol => {
+      const panel = document.getElementById(panelId(witch, vol.id));
+      const reg = registry[witch.id][vol.id] || {};
+      const data = { entries: readEntries(panel) };
+      if (reg.board) {
+        data.twists = vol.twists.map((t, i) => ({ twist: t.name, risky: t.risky, marked: reg.board._getCrossed()[i] }));
+      }
+      if (reg.bonuses) data.bonus = reg.bonuses._getChosen();
+      out.volumes[vol.name] = data;
+    });
+
+    out.suitDecks = readEntries(document.getElementById(panelId(witch, 'circle')));
+    backup.witches[witch.name] = out;
+  });
+
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `koriko-two-witches-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  const chip = document.getElementById('backup-btn');
+  const label = chip.textContent;
+  chip.textContent = '✦ downloaded';
+  setTimeout(() => { chip.textContent = label; }, 2000);
+}
+
+document.getElementById('backup-btn').addEventListener('click', downloadBackup);
+
+const REMINDER_MS = 7 * 24 * 60 * 60 * 1000;
+const REMINDER_KEY = [KEY_PREFIX, 'meta', 'last-backup-reminder'].join(':');
+const overlay = document.getElementById('backup-reminder-overlay');
+
+async function dismiss() {
+  overlay.classList.remove('open');
+  save(REMINDER_KEY, Date.now());
+}
+document.getElementById('backup-reminder-later').addEventListener('click', dismiss);
+document.getElementById('backup-reminder-download').addEventListener('click', () => { downloadBackup(); dismiss(); });
+
+(async function () {
+  if (!storageAvailable) return;
+  const last = await load(REMINDER_KEY, 0);
+  if (Date.now() - (typeof last === 'number' ? last : 0) > REMINDER_MS) overlay.classList.add('open');
+})();
+</script>
+</body>
+</html>
